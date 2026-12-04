@@ -1,9 +1,11 @@
 # Agentic Lab Guide
 
+[![ci](https://github.com/di-omics/agentic-lab-guide/actions/workflows/ci.yml/badge.svg)](https://github.com/di-omics/agentic-lab-guide/actions/workflows/ci.yml)
+
 **From an instrument to an instrument driven by an agent.**
 
 A step-by-step guide to putting an AI agent in the driver's seat of a real lab instrument,
-and getting it to perform at the scientist's bar. The path is universal. Chapter one walks
+and getting it to perform at the scientist's bar. The path is universal. Chapter 01 walks
 it with a Hamilton STAR.
 
 Written by Di Hu. Draft, November 2026. Everything here has been tested in simulation only, and the example plate reads are synthetic.
@@ -55,7 +57,7 @@ There are no exact speeds or heights here. They differ with the instrument, the 
 labware and the liquid, so those numbers are yours to set.
 
 The same parameters are in [code/principles.py](code/principles.py), so your agent can
-read them. Principles first, then the Rhodamine QC: change one parameter, run the plate,
+read them. Principles first, then the Rhodamine QC: change 1 parameter, run the plate,
 and read it again.
 
 ## 2+ layers of cake
@@ -63,7 +65,7 @@ and read it again.
 It is universal. Whatever the instrument, the path is the same: plug it into a Raspberry Pi,
 or any computer that can stay with it, drive it with [PyLabRobot](https://docs.pylabrobot.org), and make an MCP that connects your
 company's context to it. That is layer 1 of the cake. Layer 2 is baking in expert judgment. And
-there are more layers of cake than two.
+there are more layers of cake than 2.
 
 | | | |
 | --- | --- | --- |
@@ -125,12 +127,12 @@ The guide shows real files, and they live here.
 | [code/principles.py](code/principles.py) | Liquid handling: the expert's principles as a rulebook. It sets the speed as a share of your top speed, the heights and the blowout |
 | [code/dye_design.py](code/dye_design.py) | Layer 3: works out the Rhodamine B concentration and how to make it up |
 | [code/read_check.py](code/read_check.py) | Layer 3: the CV, each channel against the median, and per-channel corrections |
-| [code/example_reads/](code/example_reads) | Synthetic plate reads, not measurements, from a made-up instrument with one channel 15 percent low |
+| [code/example_reads/](code/example_reads) | Synthetic plate reads, not measurements, from a made-up instrument with 1 channel 15 percent low |
 | [code/example_outputs/](code/example_outputs) | What the commands in the guide print, captured from runs of the code in simulation and on the synthetic reads |
 | [tools/bake.py](tools/bake.py) | Copies the code, the outputs and the stylesheet into the pages. `--check` fails if they differ |
 | [tools/make_example_reads.py](tools/make_example_reads.py) | Makes the synthetic reads |
 
-Try it with no instrument at all:
+Try it with no instrument at all (Python 3.10 or newer: mcp 2.3.0 needs it):
 
 ```bash
 cd code

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agentic Lab Guide</title>
 <meta name="author" content="Di Hu">
-<meta name="description" content="How to go from an instrument to an instrument driven by an agent, performing at the scientist's bar. The path is universal. Chapter one walks it with a Hamilton STAR and STARlet.">
+<meta name="description" content="How to go from an instrument to an instrument driven by an agent, performing at the scientist's bar. The path is universal. Chapter 01 walks it with a Hamilton STAR and STARlet.">
 <meta name="color-scheme" content="light">
 <style data-file="shared/style.css">
   :root {
@@ -197,9 +197,9 @@
   </div>
 
   <div class="cover">
-    <p class="kicker">Chapter one &middot; Hamilton STAR and STARlet</p>
+    <p class="kicker">Chapter 01 &middot; Hamilton STAR and STARlet</p>
     <h1>From an instrument to an instrument driven by an agent.</h1>
-    <p class="lede">A step-by-step guide to putting an AI agent in the driver's seat of a real lab instrument, and getting it to perform at the scientist's bar. The path is universal. Chapter one walks it with a Hamilton STAR.</p>
+    <p class="lede">A step-by-step guide to putting an AI agent in the driver's seat of a real lab instrument, and getting it to perform at the scientist's bar. The path is universal. Chapter 01 walks it with a Hamilton STAR.</p>
     <p class="byline">Written by <b>Di Hu</b> &middot; Draft, November 2026 &middot; Tested in simulation only; the example plate reads are synthetic.</p>
   </div>
 
@@ -264,7 +264,7 @@
   <section>
     <p class="eyebrow">How this guide works</p>
     <h2>2+ layers of cake.</h2>
-    <p>It is universal. Whatever the instrument, the path is the same: plug it into a Raspberry Pi, or any computer that can stay with it, drive it with <a href="https://docs.pylabrobot.org">PyLabRobot</a>, and make an MCP that connects your company's context to it. That is layer 1 of the cake. Layer 2 is baking in expert judgment. And there are more layers of cake than two.</p>
+    <p>It is universal. Whatever the instrument, the path is the same: plug it into a Raspberry Pi, or any computer that can stay with it, drive it with <a href="https://docs.pylabrobot.org">PyLabRobot</a>, and make an MCP that connects your company's context to it. That is layer 1 of the cake. Layer 2 is baking in expert judgment. And there are more layers of cake than 2.</p>
     <div class="cake">
       <div><span class="n">Layer 1</span><span class="t">Get it going</span><span class="d">From an instrument, to a Raspberry Pi, to an MCP that connects your company's context to the PyLabRobot that drives it.</span></div>
       <div><span class="n">Layer 2</span><span class="t">Bake in expert judgment</span><span class="d">Expert-guided fine-tuning, to the level that is appropriate for the biological material.</span></div>
@@ -284,7 +284,7 @@
   <section>
     <p class="eyebrow" id="layer-1">Layer 1</p>
     <h2>Get it going.</h2>
-    <p>5 steps: a Raspberry Pi, your network, one cable, Claude Code, and an MCP.</p>
+    <p>5 steps: a Raspberry Pi, your network, 1 cable, Claude Code, and an MCP.</p>
 
     <h3 style="margin-top:34px">What you need</h3>
     <table>
@@ -355,7 +355,7 @@ pip install -r requirements.txt</pre></div>
         <div class="file"><div class="cap">code/requirements.txt</div>
 <pre data-file="code/requirements.txt">pylabrobot[usb]==0.2.2
 mcp==2.3.0</pre></div>
-        <p class="note">These are the versions this guide was tested with.</p>
+        <p class="note">These are the versions this guide was tested with. They need Python 3.10 or newer: mcp 2.3.0 requires it.</p>
 
         <p>Then the driving approach: a short plan for how the agent will drive this instrument, written before it drives anything.</p>
         <div class="say">
@@ -1029,7 +1029,7 @@ if __name__ == "__main__":
         sys.exit("FAIL: " + "; ".join(failed))
     if args.max_cv is not None or args.max_off is not None:
         print("PASS")</pre></div>
-        <p>The repository has example reads to try it on. They are synthetic numbers, not measurements, from a made-up instrument with one planted fault: channel F delivers 15 percent low.</p>
+        <p>The repository has example reads to try it on. They are synthetic numbers, not measurements, from a made-up instrument with 1 planted fault: channel F delivers 15 percent low.</p>
         <div class="file"><div class="cap">on the Pi</div>
 <pre>python read_check.py simple example_reads/simple_low_channel.csv --blank 0.045</pre></div>
         <div class="file"><div class="cap">what it prints</div>
@@ -1042,7 +1042,7 @@ if __name__ == "__main__":
   channel F: -15.1% from the median channel
   channel G:  -0.2% from the median channel
   channel H:  +0.0% from the median channel</pre></div>
-        <p>7 channels agree. One does not. That is what is up.</p>
+        <p>7 channels agree. Channel F does not. That is what is up.</p>
       </div>
     </div>
 
@@ -1084,7 +1084,7 @@ python read_check.py simple example_reads/simple_readjusted.csv \
 PASS</pre></div>
         <p>Transfer, read, CV, readjust, until it passes. Then the gate opens.</p>
         <p class="note">The 5 is a placeholder. The pass mark is the expert's call. A channel more than 20 percent off is not corrected at all: that needs a person at the instrument. The 20 is a placeholder too.</p>
-        <p class="note">Asking a channel for more volume is the simplest readjustment. The principles from Layer 2 are the others: the blowout, the heights and the speed. Change one, run the plate, read it again.</p>
+        <p class="note">Asking a channel for more volume is the simplest readjustment. The principles from Layer 2 are the others: the blowout, the heights and the speed. Change 1 parameter, run the plate, read it again.</p>
       </div>
     </div>
 

@@ -1,0 +1,47 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Pages match the code
+        run: python tools/bake.py --check
+      - name: Install the pinned versions
+        working-directory: code
+        run: python -m pip install -r requirements.txt
+      - name: Run the guide with no instrument
+        working-directory: code
+        run: |
+          python first_contact.py
+          python deck.py
+          python principles.py
+          python transfer.py simple --material cells
+          python transfer.py dilution
+          python dye_design.py
+          python -c "import instrument_mcp"
+      # The synthetic read has 1 channel 15 percent low, so the check must flag it and exit 1.
+      - name: Read check flags the planted fault
+        working-directory: code
+        run: |
+          rc=0
+          python read_check.py simple example_reads/simple_low_channel.csv --blank 0.045 --max-cv 5 > read.txt 2>&1 || rc=$?
+          cat read.txt
+          test "$rc" -eq 1
+          grep -q "FAIL: CV" read.txt
