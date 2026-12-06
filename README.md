@@ -175,9 +175,9 @@ use the driver at your own risk and that warranty is between you and your vendor
 
 ## Layout
 
-- `docs/index.html` -- the guide itself. Open it in a browser.
-- `docs/liquid-handling.html` -- the liquid handling part, on its own page.
-- `shared/style.css` -- the one stylesheet. It is baked into each page, so every page opens
+- `docs/index.html`: the guide itself. Open it in a browser.
+- `docs/liquid-handling.html`: the liquid handling part, on its own page.
+- `shared/style.css`: the one stylesheet. It is baked into each page, so every page opens
   on its own, with no dependencies.
-- `code/` -- the files the guide shows.
-- `tools/bake.py` -- keeps the pages, the code and the stylesheet identical.
+- `code/`: the files the guide shows.
+- `tools/bake.py`: keeps the pages, the code and the stylesheet identical.
